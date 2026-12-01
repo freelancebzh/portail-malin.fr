@@ -9,6 +9,7 @@ const ASC = (() => {
   const PROFILE_KEY = 'asc2026_profile';
   const BILAN_KEY = 'asc_bilan_v1';
   const DERNIERE_MAJ = '01/12/2026'; // à mettre à jour à chaque modification visible
+  const SITE = { nom: 'Portail Malin', url: 'https://portail-malin.fr/' };
 
   /* ── Barème des tranches de quotient familial ─────────────── */
   const TMAX = [7900, 10100, 12000, 13900, 15500, 17600, 19700, 22500, 27400, Infinity];
@@ -204,29 +205,43 @@ const ASC = (() => {
   <img src="assets/images/cadeau-96.jpg" alt="Logo" title="Image générée par IA (Gemini)" width="44" height="44">
 </div>
 
-          <div>
-            <div class="brand-title">Simulateur d'aides NON OFFICIEL <span>2026</span></div>
-            <div class="brand-sub">Aides du Groupe · estimation personnalisée NON OFFICIELLE</div>
-          </div>
+          ${brandHtml('Aides du Groupe · estimation personnalisée NON OFFICIELLE')}
           <a href="index.html" class="${pillClass}"><span class="dot"></span>${pillText}</a>
         </div>
         <nav class="site-nav">${navLinks}</nav>
       </header>`;
   }
 
-  function renderFooter() {
-    const el = document.getElementById('asc-footer');
-    if (!el) return;
-    el.innerHTML = `<footer class="site-footer" data-noprint>
+  /* Nom du site + sous-titre (en-têtes public et privé) */
+  function brandHtml(sousTitre) {
+    return `<div>
+            <div class="brand-title">${SITE.nom} <span>2026</span></div>
+            <div class="brand-sub">${sousTitre}</div>
+          </div>`;
+  }
+
+  /* Pages de fin de site (pied de page + sitemap) */
+  const PAGES_LEGALES = [
+    { file: 'methode-sources.html', label: 'Méthode et sources' },
+    { file: 'mentions-legales.html', label: 'Mentions légales' },
+    { file: 'politique-confidentialite.html', label: 'Confidentialité' },
+  ];
+
+  function footerHtml() {
+    return `<footer class="site-footer" data-noprint>
       <strong>OUTIL BENEVOLE NON OFFICIEL</strong> réalisé par jeu par un postier lambda — estimations indicatives basées sur la brochure officielle mais sans valeur contractuelle.
       Vos données restent sur votre appareil (aucun envoi à un serveur).
       <br>
       <small>Toutes les images de ce site sont générées par l'IA Gemini (Google).</small>
       <br>
-      <small>Dernière mise à jour : ${DERNIERE_MAJ} · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a></small>
+      <small>Dernière mise à jour : ${DERNIERE_MAJ} · ${PAGES_LEGALES.map(p => `<a href="${p.file}">${p.label}</a>`).join(' · ')}</small>
       <br>
       <a href="https://ko-fi.com/portailmalin?lang=fr" target="_blank" rel="noopener" class="kofi-btn">☕ Soutenir ce site</a>
     </footer>`;
+  }
+  function renderFooter() {
+    const el = document.getElementById('asc-footer');
+    if (el) el.innerHTML = footerHtml();
   }
 
   /* ── Bandeau "profil incomplet" ────────────────────────────── */
@@ -393,40 +408,51 @@ const ASC = (() => {
     bindLinks(el);
   }
 
-  /* ── Pages publiques (indexables, sans connexion) ──────────── */
+  /* ── Pages publiques (indexables, sans connexion) ──────────────
+     Source unique pour : menu public, cartes « Voir aussi », sitemap, llms.txt, fil d'Ariane.
+     menu : true = affichée dans la barre de navigation. */
   const PUBLIC_PAGES = [
-    { id: 'accueil', file: 'index.html', label: 'Accueil', desc: '' },
-    { id: 'qf', file: 'quotient-familial.html', label: 'Quotient familial', desc: 'Comment est calculé votre quotient familial et quelle est votre tranche (T1 à T10).' },
-    { id: 'parentalite', file: 'aides-parentalite.html', label: 'Enfants de moins de 18 ans', desc: 'Garde, périscolaire, allocation de rentrée, sport, colonies, classes découverte, séjours linguistiques.' },
-    { id: 'etudiants', file: 'aides-etudiants-18-25.html', label: 'Enfants de 18 à 25 ans', desc: 'Allocation scolarité étudiante, aide au sport et titres CESU pour le soutien scolaire.' },
-    { id: 'vacances', file: 'aides-vacances.html', label: 'Vacances', desc: 'Chèques-Vacances et vacances timbrées : taux et plafonds par tranche.' },
-    { id: 'aidants', file: 'aides-aidants-handicap.html', label: 'Aidants et handicap', desc: 'CESU aidants, aide à domicile (ADA/APF) et aide au répit.' },
+    { id: 'accueil', file: 'index.html', label: 'Accueil', desc: '', menu: true },
+    { id: 'qf', file: 'quotient-familial.html', label: 'Quotient familial', desc: 'Calculez votre quotient familial et votre tranche (T1 à T10) sans connexion.', menu: true },
+    { id: 'parentalite', file: 'aides-parentalite.html', label: 'Enfants de moins de 18 ans', desc: 'Garde, périscolaire, allocation de rentrée, sport, colonies, classes découverte, séjours linguistiques.', menu: true },
+    { id: 'etudiants', file: 'aides-etudiants-18-25.html', label: 'Enfants de 18 à 25 ans', desc: 'Allocation scolarité étudiante, aide au sport et titres CESU pour le soutien scolaire.', menu: true },
+    { id: 'vacances', file: 'aides-vacances.html', label: 'Vacances', desc: 'Chèques-Vacances et vacances timbrées : taux et plafonds par tranche.', menu: true },
+    { id: 'aidants', file: 'aides-aidants-handicap.html', label: 'Aidants et handicap', desc: 'CESU aidants, aide à domicile (ADA/APF) et aide au répit.', menu: true },
+    { id: 'cesu', file: 'cesu-la-poste.html', label: 'CESU', desc: 'Les titres CESU du CSE : dotation de 50 titres, aide par titre selon la tranche, CESU garde et aidants.', menu: true },
+    { id: 'scolarite', file: 'allocations-scolarite.html', label: 'Allocations de scolarité', desc: 'Allocation de rentrée (primaire, collège, lycée) et allocation scolarité étudiante en tranches T1 et T2.', menu: false },
   ];
 
-  function renderPublicHeader(activeId) {
-    const el = document.getElementById('asc-header');
-    if (!el) return;
-    el.innerHTML = `
+  function publicHeaderHtml(activeId) {
+    return `
       <header class="site-header" data-noprint>
         <div class="site-header-inner">
           <div class="logo-badge"><img src="assets/images/cadeau-96.jpg" alt="Logo" title="Image générée par IA (Gemini)" width="44" height="44"></div>
-          <div>
-            <div class="brand-title">Simulateur d'aides NON OFFICIEL <span>2026</span></div>
-            <div class="brand-sub">Outil bénévole · estimation personnalisée NON OFFICIELLE</div>
-          </div>
+          ${brandHtml('Simulateur NON OFFICIEL des aides ASC La Poste · outil bénévole')}
           <a href="index.html#connexion" class="profile-pill"><span class="dot"></span>Accéder au simulateur</a>
         </div>
-        <nav class="site-nav">${PUBLIC_PAGES.map(p => `<a class="nav-link${p.id === activeId ? ' active' : ''}" href="${p.file}">${p.label}</a>`).join('')}</nav>
+        <nav class="site-nav">${PUBLIC_PAGES.filter(p => p.menu).map(p => `<a class="nav-link${p.id === activeId ? ' active' : ''}" href="${p.file}">${p.label}</a>`).join('')}</nav>
       </header>`;
-    renderDisclaimer();
   }
 
-  /* Cartes de présentation des pages publiques (hors accueil) */
-  function renderPublicCards(containerId) {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    el.innerHTML = PUBLIC_PAGES.filter(p => p.desc).map(p =>
+  /* Cartes de présentation des pages publiques (hors accueil et hors page courante) */
+  function publicCardsHtml(activeId) {
+    return PUBLIC_PAGES.filter(p => p.desc && p.id !== activeId).map(p =>
       `<a class="public-card" href="${p.file}"><h3>${p.label}</h3><p>${p.desc}</p><span>Lire →</span></a>`).join('');
+  }
+
+  /* Note de source datée, en bas de chaque page d'information */
+  function sourceNoteHtml() {
+    return `<div class="public-note">
+        ⚠️ Montants indicatifs repris de la <strong>brochure ASC 2026 du CSE Central La Poste</strong>, <strong>sans valeur contractuelle</strong>. Site non officiel et bénévole : vérifiez toujours auprès du CSE Central.
+        <br>Page mise à jour le ${DERNIERE_MAJ} · <a href="methode-sources.html">Méthode et sources</a>
+      </div>`;
+  }
+
+  /* Remplit les zones communes d'une page publique (le HTML est aussi pré-écrit par outils/generer.js) */
+  function renderPublicPage(activeId) {
+    const zones = { 'asc-header': publicHeaderHtml(activeId), 'asc-footer': footerHtml(), publicCards: publicCardsHtml(activeId), 'asc-source': sourceNoteHtml() };
+    Object.keys(zones).forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = zones[id]; });
+    renderDisclaimer();
   }
 
   /* ── Bandeau + pop-up « non officiel, bénévole, images IA » ──
@@ -478,25 +504,37 @@ const ASC = (() => {
   const UNITES = {
     pct: v => v + ' %', eur: fmt2, jour: v => fmt2(v) + ' / jour', heure: v => fmt2(v) + ' / h', titre: v => fmt2(v) + ' / titre',
   };
-  function fillBaremeTables() {
-    document.querySelectorAll('[data-bareme]').forEach(el => {
-      const cles = el.getAttribute('data-bareme').split(',');
-      const unites = el.getAttribute('data-unit').split(',');
-      const cols = el.getAttribute('data-cols').split(',');
-      const series = cles.map(c => c.split('.').reduce((o, k) => (o == null ? o : o[k]), BAREMES));
-      el.innerHTML = `<table class="bareme-table"><thead><tr><th>Tranche</th><th>Quotient familial</th>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>
+  function baremeTableHtml(bareme, unit, cols) {
+    const cles = bareme.split(','), unites = unit.split(','), titres = cols.split(',');
+    const series = cles.map(c => c.split('.').reduce((o, k) => (o == null ? o : o[k]), BAREMES));
+    return `<table class="bareme-table"><thead><tr><th>Tranche</th><th>Quotient familial</th>${titres.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>
         ${RANGES.map((r, i) => `<tr><td>T${i + 1}</td><td>${r}</td>${series.map((s, j) => `<td>${UNITES[unites[j]](s[i])}</td>`).join('')}</tr>`).join('')}
       </tbody></table>`;
+  }
+  function fillBaremeTables() {
+    document.querySelectorAll('[data-bareme]').forEach(el => {
+      el.innerHTML = baremeTableHtml(el.getAttribute('data-bareme'), el.getAttribute('data-unit'), el.getAttribute('data-cols'));
     });
   }
 
   /* ── Constantes dans les textes : <span data-c="CONSTANTES.sport"> ──
-     data-c = chemin dans ASC ; data-raw => nombre brut, sinon montant en €. */
+     data-c = chemin dans ASC, ou produit de chemins et de nombres (ex. « CONSTANTES.cesuDotation*BAREMES.cesuTitre.3 »,
+     « BAREMES.cvPct.4*6 » = 35 % de 600 €) ; data-raw => nombre brut, sinon montant en €.
+     Un chemin seul vers un texte (ex. « RANGES.3 ») affiche ce texte tel quel. */
+  function constanteTexte(expr, brut) {
+    const lire = chemin => chemin.split('.').reduce((o, k) => (o == null ? o : o[k]), api);
+    if (typeof lire(expr) === 'string') return lire(expr);
+    const v = expr.split('*').reduce((produit, terme) => {
+      const n = isNaN(terme) ? lire(terme) : Number(terme);
+      return typeof n === 'number' && typeof produit === 'number' ? produit * n : null;
+    }, 1);
+    if (typeof v !== 'number') return null;
+    return brut ? v.toLocaleString('fr-FR') : fmt2(v);
+  }
   function fillConstants() {
     document.querySelectorAll('[data-c]').forEach(el => {
-      const v = el.getAttribute('data-c').split('.').reduce((o, k) => (o == null ? o : o[k]), api);
-      if (typeof v !== 'number') return;
-      el.textContent = el.hasAttribute('data-raw') ? v.toLocaleString('fr-FR') : fmt2(v);
+      const texte = constanteTexte(el.getAttribute('data-c'), el.hasAttribute('data-raw'));
+      if (texte !== null) el.textContent = texte;
     });
   }
   document.addEventListener('DOMContentLoaded', () => { fillConstants(); fillBaremeTables(); });
@@ -506,7 +544,8 @@ const ASC = (() => {
     num, fmt, fmt2, escapeHtml,
     trancheIndex, defaultProfile, loadProfile, saveProfile, clearProfile, computeQF,
     newAids, sumAids, loadBilan, saveBilan, showResults,
-    potentielIndicatif, PUBLIC_PAGES, renderPublicHeader, renderPublicCards, renderDisclaimer,
+    SITE, PAGES_LEGALES, potentielIndicatif, PUBLIC_PAGES, renderPublicPage, renderDisclaimer,
+    publicHeaderHtml, publicCardsHtml, sourceNoteHtml, footerHtml, baremeTableHtml, constanteTexte,
     renderHeader, renderFooter, profileBanner, renderSidebar,
     bindLinks, linkCheques, renderAidCards, renderNoProfile, renderMobileCalc, fillConstants,
   };

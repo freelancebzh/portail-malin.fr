@@ -2,18 +2,33 @@
 
 > Outil gratuit et bénévole, créé par un postier, sans lien avec La Poste ni le CSE Central La Poste. Il présente et estime les aides des Activités Sociales et Culturelles (ASC) 2026 selon le quotient familial (tranches T1 à T10). Les montants sont des estimations indicatives reprises de la brochure ASC 2026, sans valeur contractuelle : seuls les services du CSE Central La Poste font foi.
 
-Quotient familial = revenu fiscal de référence ÷ nombre de parts (avis d'imposition). Il détermine la tranche, de T1 (revenus les plus modestes, aides les plus élevées) à T10. Aucune donnée saisie n'est envoyée à un serveur.
+Quotient familial = revenu fiscal de référence ÷ nombre de parts (avis d'imposition), avec +0,5 part par situation : bénéficiaire de l'obligation d'emploi (BOE), parent isolé, aidant familial. Il détermine la tranche, de T1 (revenus les plus modestes, aides les plus élevées) à T10. Aucune donnée saisie n'est envoyée à un serveur. Dernière mise à jour : 01/12/2026.
+
+## Chiffres clés 2026 (estimations non officielles)
+
+- Tranches de quotient familial : T1 ≤ 7 900 € ; T2 7 901 – 10 100 € ; T3 10 101 – 12 000 € ; T4 12 001 – 13 900 € ; T5 13 901 – 15 500 € ; T6 15 501 – 17 600 € ; T7 17 601 – 19 700 € ; T8 19 701 – 22 500 € ; T9 22 501 – 27 400 € ; T10 > 27 400 €.
+- Dotation CESU : 50 titres CESU par an ; aide du CSE par titre de 13 € (T1) à 5 € (T10).
+- Chèques-Vacances : abondement de 50 % (T1) à 20 % (T10) de l'épargne (prise en compte jusqu'à 1 200 €), plafonné de 600 € (T1) à 240 € (T10).
+- Vacances timbrées : prise en charge de 55 % (T1) à 30 % (T10) de la facture, plafonnée de 650 € (T1) à 200 € (T10).
+- Allocation de rentrée (tranches T1 et T2 uniquement) : 70 € en primaire, 145 € au collège, 175 € au lycée, par enfant.
+- Allocation scolarité étudiante (T1 et T2 uniquement) : 955 € en T1, 870 € en T2, par étudiant.
+- Aide aux activités sportives et culturelles : 60 € par enfant (jusqu'à 25 ans s'il est rattaché au foyer fiscal).
+- Colonies de vacances agréées : prise en charge de 85 % (T1) à 59 % (T10) du coût, dans la limite de 1 300 € par enfant.
+- Aide périscolaire (option 1, enfants de 0 à 11 ans) : de 45 % (T1) à 27 % (T10) de la facture, sur 11 mois.
 
 ## Pages d'information
 
 - [Accueil et présentation du simulateur](https://portail-malin.fr/): fonctionnement, questions fréquentes
-- [Quotient familial et tranches T1 à T10](https://portail-malin.fr/quotient-familial.html): calcul du QF et des tranches
-- [Aides pour les enfants de moins de 18 ans](https://portail-malin.fr/aides-parentalite.html): CESU, périscolaire, allocation de rentrée, sport, colonies, classes découverte, séjours linguistiques
-- [Aides pour les enfants de 18 à 25 ans](https://portail-malin.fr/aides-etudiants-18-25.html): allocation scolarité étudiante, sport, CESU soutien scolaire
-- [Chèques-Vacances et vacances timbrées](https://portail-malin.fr/aides-vacances.html): taux et plafonds par tranche
-- [Aides aidants et handicap](https://portail-malin.fr/aides-aidants-handicap.html): CESU aidants, aide à domicile, aide au répit
+- [Quotient familial](https://portail-malin.fr/quotient-familial.html): Calculez votre quotient familial et votre tranche (T1 à T10) sans connexion.
+- [Enfants de moins de 18 ans](https://portail-malin.fr/aides-parentalite.html): Garde, périscolaire, allocation de rentrée, sport, colonies, classes découverte, séjours linguistiques.
+- [Enfants de 18 à 25 ans](https://portail-malin.fr/aides-etudiants-18-25.html): Allocation scolarité étudiante, aide au sport et titres CESU pour le soutien scolaire.
+- [Vacances](https://portail-malin.fr/aides-vacances.html): Chèques-Vacances et vacances timbrées : taux et plafonds par tranche.
+- [Aidants et handicap](https://portail-malin.fr/aides-aidants-handicap.html): CESU aidants, aide à domicile (ADA/APF) et aide au répit.
+- [CESU](https://portail-malin.fr/cesu-la-poste.html): Les titres CESU du CSE : dotation de 50 titres, aide par titre selon la tranche, CESU garde et aidants.
+- [Allocations de scolarité](https://portail-malin.fr/allocations-scolarite.html): Allocation de rentrée (primaire, collège, lycée) et allocation scolarité étudiante en tranches T1 et T2.
 
 ## Optional
 
+- [Méthode et sources](https://portail-malin.fr/methode-sources.html)
 - [Mentions légales](https://portail-malin.fr/mentions-legales.html)
-- [Politique de confidentialité](https://portail-malin.fr/politique-confidentialite.html)
+- [Confidentialité](https://portail-malin.fr/politique-confidentialite.html)

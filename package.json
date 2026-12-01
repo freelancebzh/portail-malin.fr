@@ -1,0 +1,9 @@
+{
+  "name": "portail-malin",
+  "private": true,
+  "description": "Simulateur non officiel des aides ASC La Poste — site statique, aucune dépendance",
+  "scripts": {
+    "build": "node outils/generer.js",
+    "verifier": "node outils/generer.js --verifier"
+  }
+}
