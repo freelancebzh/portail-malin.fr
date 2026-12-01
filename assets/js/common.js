@@ -8,7 +8,7 @@ const ASC = (() => {
 
   const PROFILE_KEY = 'asc2026_profile';
   const BILAN_KEY = 'asc_bilan_v1';
-  const DERNIERE_MAJ = '18/10/2026'; // à mettre à jour à chaque modification visible
+  const DERNIERE_MAJ = '01/12/2026'; // à mettre à jour à chaque modification visible
 
   /* ── Barème des tranches de quotient familial ─────────────── */
   const TMAX = [7900, 10100, 12000, 13900, 15500, 17600, 19700, 22500, 27400, Infinity];

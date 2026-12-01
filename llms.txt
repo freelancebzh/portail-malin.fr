@@ -1,0 +1,19 @@
+# Portail Malin — simulateur NON OFFICIEL des aides ASC 2026 du CSE Central La Poste
+
+> Outil gratuit et bénévole, créé par un postier, sans lien avec La Poste ni le CSE Central La Poste. Il présente et estime les aides des Activités Sociales et Culturelles (ASC) 2026 selon le quotient familial (tranches T1 à T10). Les montants sont des estimations indicatives reprises de la brochure ASC 2026, sans valeur contractuelle : seuls les services du CSE Central La Poste font foi.
+
+Quotient familial = revenu fiscal de référence ÷ nombre de parts (avis d'imposition). Il détermine la tranche, de T1 (revenus les plus modestes, aides les plus élevées) à T10. Aucune donnée saisie n'est envoyée à un serveur.
+
+## Pages d'information
+
+- [Accueil et présentation du simulateur](https://portail-malin.fr/): fonctionnement, questions fréquentes
+- [Quotient familial et tranches T1 à T10](https://portail-malin.fr/quotient-familial.html): calcul du QF et des tranches
+- [Aides pour les enfants de moins de 18 ans](https://portail-malin.fr/aides-parentalite.html): CESU, périscolaire, allocation de rentrée, sport, colonies, classes découverte, séjours linguistiques
+- [Aides pour les enfants de 18 à 25 ans](https://portail-malin.fr/aides-etudiants-18-25.html): allocation scolarité étudiante, sport, CESU soutien scolaire
+- [Chèques-Vacances et vacances timbrées](https://portail-malin.fr/aides-vacances.html): taux et plafonds par tranche
+- [Aides aidants et handicap](https://portail-malin.fr/aides-aidants-handicap.html): CESU aidants, aide à domicile, aide au répit
+
+## Optional
+
+- [Mentions légales](https://portail-malin.fr/mentions-legales.html)
+- [Politique de confidentialité](https://portail-malin.fr/politique-confidentialite.html)
