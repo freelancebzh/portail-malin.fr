@@ -234,7 +234,7 @@ const ASC = (() => {
       <br>
       <small>Toutes les images de ce site sont générées par l'IA Gemini (Google).</small>
       <br>
-      <small>Dernière mise à jour : ${DERNIERE_MAJ} · ${PAGES_LEGALES.map(p => `<a href="${p.file}">${p.label}</a>`).join(' · ')}</small>
+      <small>Dernière mise à jour : ${DERNIERE_MAJ} · ${PAGES_LEGALES.map(p => `<a href="${p.file}">${p.label}</a>`).join(' · ')} · <a href="llms.txt">Ce que lisent les IA (llms.txt)</a></small>
       <br>
       <a href="https://ko-fi.com/portailmalin?lang=fr" target="_blank" rel="noopener" class="kofi-btn">☕ Soutenir ce site</a>
     </footer>`;
